@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe Vôlei</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+       --purple: #8e44ad;
+       --light-purple: #dcd0ff;
+       --pastel-purple: #e5d4ed;
+       --accent: #b388eb;
+       --white: #ffffff;
+       --black: #2d0636;
+       --gray: #faf6fb;
+     }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--gray);
+        color: var(--black);
+        line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--purple), var(--accent));
+      color: var(--white);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    nav {
+      background: var(--light-purple);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 1rem;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    nav a:hover {
+      color: var(--purple);
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: var(--purple);
+      color: var(--white);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 10px;
+      margin: 2rem auto;
+      max-width: 900px;
+      position: relative;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .hero img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 50%;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .btn {
+      background: var(--light-purple);
+      color: var(--black);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+     background: var(--accent);
+     color: var(--white);
+     transform: scale(1.05);
+    }
+
+    /* Botão voltar para Quero Participar */
+    .voltar-btn {
+      background: var(--pastel-purple);
+      color: var(--purple);
+      border: 2px solid var(--purple);
+      margin-bottom: 1rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+      display: inline-block;
+    }
+
+    .voltar-btn:hover {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    section {
+      display: none;
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+       background: var(--pastel-purple);
+       padding: 1rem;
+       border-radius: 10px;
+       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+       transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    #contato p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #contato p img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    footer {
+     background: var(--black);
+     color: var(--white);
+     text-align: center;
+     padding: 1rem;
+     margin-top: 3rem;
+    } 
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+        flex-direction: column;
+      }
+
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔰 CABEÇALHO -->
+  <header>
+    <h1>
+      <img src="https://cdn-icons-png.flaticon.com/512/252/252025.png" alt="ícone bola de vôlei" />
+      Vibe Vôlei
+    </h1>
+    <p>O seu espaço para treinar, competir e se divertir!</p>
+  </header>
+
+  <!-- 📌 MENU DE NAVEGAÇÃO -->
+  <nav>
+    <a onclick="showSection('sobre')">Sobre</a>
+    <a onclick="showSection('treinos')">Treinos</a>
+    <a onclick="showSection('eventos')">Eventos</a>
+    <a onclick="showSection('contato')">Contato</a>
+  </nav>
+
+  <!-- 🏐 HERO SECTION -->
+  <section class="hero active" id="hero">
+    <h2>🏐 Junte-se à galera do Vibe Vôlei!
+      <img src="giphy.gif" alt="GIF animado bola de vôlei pulando" />
+    </h2>
+    <p>Treinos dinâmicos, campeonatos locais e muita diversão para jovens de 12 a 20 anos.</p>
+    <a class="btn" onclick="showSection('contato')">Quero Participar</a>
+  </section>
+
+  <!-- 📘 SOBRE -->
+  <section id="sobre">
+    <button class="btn voltar-btn" onclick="showSection('hero')">⬅ Voltar para Quero Participar</button>
+    <h2>Sobre Nós <img src="giphy (1).gif" alt="ícone livro" width="30" height="30"/></h2>
+    <p>O <strong>Vibe Vôlei</strong> é um projeto esportivo voltado para jovens que querem praticar vôlei de forma divertida, inclusiva e competitiva. Acreditamos no poder do esporte para transformar vidas, fortalecer amizades e desenvolver talentos.</p>
+
+    <h3>📖 O que é o Vôlei?</h3>
+    <p>O voleibol é um esporte coletivo criado em 1895, jogado entre duas equipes, com o objetivo de fazer a bola tocar o chão da quadra adversária. Além de ser uma atividade física completa, ele desenvolve habilidades motoras, agilidade, raciocínio rápido e trabalho em equipe.</p>
+    <img src="Jogadores-de-Vôlei-CAPA.png" alt="Jogadores de vôlei" style="width:100%; border-radius:10px; margin-top:1rem;"/>
+
+    <h3>💪 Benefícios do Vôlei</h3>
+    <ul>
+      <li>Melhora o condicionamento físico</li>
+      <li>Desenvolve coordenação motora e reflexos</li>
+      <li>Promove o espírito de equipe e cooperação</li>
+      <li>Fortalece o emocional e a disciplina</li>
+      <li>Ajuda na socialização e autoestima</li>
+    </ul>
+
+    <h3>🎯 Nossa Missão</h3>
+    <p>Queremos tornar o esporte acessível para todos, criando um ambiente acolhedor onde cada jovem se sinta parte de um time, possa se desenvolver e se divertir enquanto aprende e compete.</p>
+
+    <h3>🏐 Como treinamos?</h3>
+    <p>Os treinos são dinâmicos e adaptados ao nível de cada grupo. Trabalhamos com fundamentos técnicos, táticos e jogos coletivos. Também incentivamos o respeito, o espírito esportivo e a amizade dentro e fora da quadra.</p>
+  </section>
+
+  <!-- 🏋️ TREINOS -->
+  <section id="treinos">
+    <button class="btn voltar-btn" onclick="showSection('hero')">⬅ Voltar para Quero Participar</button>
+    <h2>Horários de Treinos <img src="giphy (1).gif" alt="ícone relógio" width="30" height="30"/></h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>🏐 Iniciantes</h3>
+        <p><strong>Seg e Qua:</strong> 18h - 20h</p>
+        <img src="giphy (2).gif" alt="gif treino de vôlei iniciantes" style="width:100%; border-radius: 10px; margin-top: 0.8rem;" />
+      </div>
+      <div class="card">
+        <h3>🔥 Intermediário/Avançado</h3>
+        <p><strong>Ter e Qui:</strong> 18h - 20h</p>
+        <img src="giphy (3).gif" alt="gif treino avançado de vôlei" style="width:100%; border-radius: 10px; margin-top: 0.8rem;" />
+      </div>
+      <div class="card">
+        <h3>🎉 Treino Livre</h3>
+        <p><strong>Sábados:</strong> 10h - 12h</p>
+        <img src="giphy (4).gif" alt="gif treino livre de vôlei" style="width:100%; border-radius: 10px; margin-top: 0.8rem;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎉 EVENTOS -->
+  <section id="eventos">
+    <button class="btn voltar-btn" onclick="showSection('hero')">⬅ Voltar para Quero Participar</button>
+    <h2>Eventos <img src="giphy (1).gif" alt="ícone evento" width="30" height="30"/></h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>🏆 Campeonato Regional</h3>
+        <p><strong>Data:</strong> 20 de Setembro</p>
+        <p>Competição entre equipes locais para promover o esporte e a integração.</p>
+        <img src="giphy (5).gif" alt="gif campeonato" style="width:100%; border-radius: 10px; margin-top: 0.8rem;" />
+      </div>
+      <div class="card">
+        <h3>🎉 Festival Vibe Vôlei</h3>
+        <p><strong>Data:</strong> 10 de Outubro</p>
+        <p>Dia de atividades, jogos amistosos e confraternização.</p>
+        <img src="dxCAy3a6Iu0MJ0iAie.webp" alt="gif festival" style="width:100%; border-radius: 10px; margin-top: 0.8rem;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 📞 CONTATO -->
+  <section id="contato">
+    <button class="btn voltar-btn" onclick="showSection('hero')">⬅ Voltar para Quero Participar</button>
+    <h2>Contato <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="ícone telefone" width="30" height="30"/></h2>
+    <p><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="ícone email"/> Email: contato@vibecvoleivolley.com</p>
+    <p><img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="ícone telefone"/> Telefone: (11) 99999-9999</p>
+    <p><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="ícone localização"/> Endereço: Rua das Quadras, 123 - São Paulo, SP</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Vibe Vôlei - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      // Esconde todas as seções
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.remove('active');
+      });
+      // Mostra a seção selecionada
+      const section = document.getElementById(id);
+      if(section) {
+        section.classList.add('active');
+      }
+      // Esconde o hero se não for selecionado
+      if(id !== 'hero') {
+        document.getElementById('hero').classList.remove('active');
+      }
+      else {
+        document.getElementById('hero').classList.add('active');
+      }
+      // Scroll para topo da página ao trocar de seção
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
